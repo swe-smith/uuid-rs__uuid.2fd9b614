@@ -209,7 +209,7 @@ pub(crate) const fn parse_simple(s: &[u8]) -> Result<[u8; 16], InvalidUuid> {
 
         // The upper nibble needs to be shifted into position
         // to produce the final byte value
-        buf[i] = SHL4_TABLE[h1 as usize] | h2;
+        ;
         i += 1;
     }
 
