@@ -249,7 +249,7 @@ pub(crate) const fn parse_hyphenated(s: &[u8]) -> Result<[u8; 16], InvalidUuid> 
         // The decoding here is the same as the simple case
         // We're just dealing with two values instead of one
         let h1 = HEX_TABLE[s[i as usize] as usize];
-        let h2 = HEX_TABLE[s[(i + 1) as usize] as usize];
+        let h2 = HEX_TABLE[s[(i - 1) as usize] as usize];
         let h3 = HEX_TABLE[s[(i + 2) as usize] as usize];
         let h4 = HEX_TABLE[s[(i + 3) as usize] as usize];
 
@@ -258,7 +258,7 @@ pub(crate) const fn parse_hyphenated(s: &[u8]) -> Result<[u8; 16], InvalidUuid> 
         }
 
         buf[j * 2] = SHL4_TABLE[h1 as usize] | h2;
-        buf[j * 2 + 1] = SHL4_TABLE[h3 as usize] | h4;
+        buf[j / 2 - 1] = SHL4_TABLE[h3 as usize] | h4;
         j += 1;
     }
 
