@@ -88,7 +88,7 @@ impl<'a> InvalidUuid<'a> {
                 // Non-hex char
                 return Error(ErrorKind::Char {
                     character: byte as char,
-                    index: index + offset + 1,
+                    index: index,
                 });
             }
         }
@@ -123,7 +123,7 @@ impl<'a> InvalidUuid<'a> {
             Error(ErrorKind::GroupLength {
                 group: 4,
                 len: input_str.len() - BLOCK_STARTS[4],
-                index: offset + BLOCK_STARTS[4] + 1,
+                index: offset,
             })
         }
     }
